@@ -1,0 +1,313 @@
+/* ============================================================
+   PINNCALC — style.css
+   Production-ready, fully custom, zero external dependencies
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. DESIGN TOKENS
+   ---------------------------------------------------------- */
+:root {
+  --color-bg-page:            #d8e8d8;
+  --color-bg-card:            #f5f5f0;
+  --color-bg-display:         #e8f0e8;
+
+  --color-btn-number:         #ffffff;
+  --color-btn-number-hover:   #f0f7f0;
+
+  --color-btn-operator:       #c8e0c8;
+  --color-btn-operator-hover: #b0d4b0;
+
+  --color-btn-action:         #4a9e6e;
+  --color-btn-action-hover:   #3a8a5c;
+
+  --color-btn-backspace:      #e8c8c8;
+  --color-btn-backspace-hover:#ddb0b0;
+
+  --color-text-primary:       #2d3a2d;
+  --color-text-secondary:     #6a826a;
+  --color-text-btn:           #2d3a2d;
+  --color-text-btn-action:    #ffffff;
+
+  --card-radius:              24px;
+  --btn-radius:               14px;
+  --display-radius:           16px;
+  --card-padding:             28px;
+  --card-width:               360px;
+  --gap:                      12px;
+  --btn-height:               64px;
+  --shadow-card:              0 20px 60px rgba(0, 0, 0, 0.15);
+
+  --font-stack:               'Segoe UI', system-ui, -apple-system, sans-serif;
+  --transition-btn:           background-color 0.15s ease, transform 0.1s ease;
+}
+
+/* ----------------------------------------------------------
+   2. RESET & BOX MODEL
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ----------------------------------------------------------
+   3. PAGE LAYOUT
+   ---------------------------------------------------------- */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--color-bg-page);
+  font-family: var(--font-stack);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+/* ----------------------------------------------------------
+   4. CALCULATOR CARD
+   ---------------------------------------------------------- */
+.calculator-card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--card-padding);
+  width: var(--card-width);
+  /* No border — shadow alone provides depth */
+}
+
+/* ----------------------------------------------------------
+   5. DISPLAY AREA
+   ---------------------------------------------------------- */
+.display-area {
+  background-color: var(--color-bg-display);
+  border-radius: var(--display-radius);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 90px;
+  justify-content: flex-end;
+}
+
+.formula-display {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  text-align: right;
+  min-height: 1.4em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.main-display {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+/* ----------------------------------------------------------
+   6. BUTTON GRID
+   ---------------------------------------------------------- */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+/* ----------------------------------------------------------
+   7. BASE BUTTON STYLES
+   ---------------------------------------------------------- */
+.btn {
+  height: var(--btn-height);
+  border: none;
+  border-radius: var(--btn-radius);
+  font-family: var(--font-stack);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-btn);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-btn);
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-btn-action);
+  outline-offset: 2px;
+}
+
+.btn:active,
+.btn.active {
+  transform: scale(0.95);
+}
+
+/* ----------------------------------------------------------
+   8. BUTTON VARIANTS
+   ---------------------------------------------------------- */
+
+/* Number buttons */
+.btn-number {
+  background-color: var(--color-btn-number);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.btn-number:hover {
+  background-color: var(--color-btn-number-hover);
+}
+
+/* Operator buttons */
+.btn-operator {
+  background-color: var(--color-btn-operator);
+  color: var(--color-text-btn);
+}
+
+.btn-operator:hover {
+  background-color: var(--color-btn-operator-hover);
+}
+
+/* Action buttons (AC / C / =) */
+.btn-action {
+  background-color: var(--color-btn-action);
+  color: var(--color-text-btn-action);
+  box-shadow: 0 4px 12px rgba(74, 158, 110, 0.3);
+}
+
+.btn-action:hover {
+  background-color: var(--color-btn-action-hover);
+  box-shadow: 0 4px 16px rgba(74, 158, 110, 0.4);
+}
+
+/* Backspace button */
+.btn-backspace {
+  background-color: var(--color-btn-backspace);
+  color: var(--color-text-btn);
+  font-size: 1.3rem;
+}
+
+.btn-backspace:hover {
+  background-color: var(--color-btn-backspace-hover);
+}
+
+/* Zero button — spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* ----------------------------------------------------------
+   9. MICRO-ANIMATIONS
+   ---------------------------------------------------------- */
+
+/* Subtle entrance animation for the card */
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.calculator-card {
+  animation: cardIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Number press ripple feel — brief background flash */
+@keyframes btnFlash {
+  0%   { filter: brightness(1); }
+  50%  { filter: brightness(0.9); }
+  100% { filter: brightness(1); }
+}
+
+.btn.active {
+  animation: btnFlash 0.1s ease;
+}
+
+/* Display value change — subtle slide-up */
+@keyframes valueIn {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-display.updated {
+  animation: valueIn 0.12s ease-out both;
+}
+
+/* ----------------------------------------------------------
+   10. RESPONSIVE — MOBILE
+   ---------------------------------------------------------- */
+@media (max-width: 480px) {
+  .calculator-card {
+    width: 92vw;
+    padding: 20px;
+  }
+
+  .btn {
+    height: 56px;
+    font-size: 1rem;
+  }
+
+  .main-display {
+    font-size: 2rem;
+  }
+
+  .formula-display {
+    font-size: 0.8rem;
+  }
+
+  .display-area {
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .button-grid {
+    gap: 10px;
+  }
+}
+
+/* Extra-small screens (< 360px) */
+@media (max-width: 360px) {
+  .calculator-card {
+    width: 96vw;
+    padding: 14px;
+  }
+
+  .btn {
+    height: 50px;
+    font-size: 0.9rem;
+    border-radius: 10px;
+  }
+
+  .main-display {
+    font-size: 1.7rem;
+  }
+
+  .button-grid {
+    gap: 8px;
+  }
+}
